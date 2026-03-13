@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    # IMPORTANT: The `rewriteBatchedStatements=true` is MANDATORY for performance.
+    # Without it, Postgres JDBC driver will send your batches row-by-row over the network.
+    url: jdbc:postgresql://localhost:5432/migration_db?rewriteBatchedStatements=true
+    username: pg_user
+    password: pg_password
+    driver-class-name: org.postgresql.Driver
+    
+    hikari:
+      # Max connection limit set to 20 to protect the larger 120 global limit across 3 instances
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000 # 30 seconds
+      idle-timeout: 600000      # 10 minutes
+      max-lifetime: 1800000     # 30 minutes
+      pool-name: MigrationHikariPool
+
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher # Required for Springfox Swagger with Spring Boot 2.6+
+
+# Swagger config
+springfox:
+  documentation:
+    swagger-ui:
+      base-url: /swagger-ui
